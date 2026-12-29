@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Maneri Jaya Prakash</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="icon" href="./assets/images/logo.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="layout-container">
+  <header class="profile-header">
+    <div class="profile-identity">
+      <div class="info-content"><p class="name" title="Maneri Jaya Prakash">Maneri Jaya Prakash</p><p class="title">AI-Focused Full-Stack &amp; Backend Developer</p></div>
+    </div>
+    <nav class="navbar" aria-label="Main navigation">
+      <ul class="navbar-list">
+        <li><button class="navbar-link active" data-nav-link="about">About</button></li>
+        <li><button class="navbar-link" data-nav-link="resume">Experience</button></li>
+        <li><button class="navbar-link" data-nav-link="portfolio">Projects</button></li>
+        <li><button class="navbar-link" data-nav-link="skills">Skills</button></li>
+        <li><button class="navbar-link" data-nav-link="education">Education</button></li>
+        <li><button class="navbar-link" data-nav-link="certifications">Certifications</button></li>
+        <li><a class="navbar-link nav-github-link" href="https://github.com/jayaprakashroya" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><button class="navbar-link" data-nav-link="contact">Contact</button></li>
+      </ul>
+    </nav>
+    <div class="profile-actions">
+      <a class="profile-action resume-action" href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+  </header>
+  <div class="main-content">
+    <article class="about active" data-page="about">
+      <header class="page-header hero-header">
+        <div class="hero-copy">
+          <figure class="hero-portrait">
+            <img src="./assets/images/avatar.png" alt="Portrait of Maneri Jaya Prakash">
+          </figure>
+          <p class="eyebrow opportunity-label"><span class="status-pulse"></span> OPEN TO SOFTWARE ENGINEER &amp; FULL-STACK ROLES</p>
+          <h2 class="article-title">I build software that makes complex work feel simple.</h2>
+          <p class="hero-summary">I’m Maneri Jaya Prakash, a full-stack developer focused on reliable backend systems, thoughtful product experiences, and practical AI.</p>
+          <p class="hero-detail">Currently building TriageStrand, a multi-tenant support platform with real-time ticket workflows and AI-assisted knowledge search. Based in Bengaluru, Karnataka, India.</p>
+          <div class="hero-actions">
+            <button class="hero-button primary-button navbar-link" data-nav-link="portfolio">See selected work <span aria-hidden="true">↗</span></button>
+            <button class="hero-button secondary-button navbar-link" data-nav-link="contact">Get in touch</button>
+          </div>
+          <div class="hero-stack"><span>Python</span><span>Django</span><span>React</span><span>AI / RAG</span></div>
+          <div class="hero-socials"><a href="https://www.linkedin.com/in/maneri-jaya-prakash9014/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a><a href="https://github.com/jayaprakashroya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><ion-icon name="logo-github"></ion-icon></a><a href="mailto:manerijayaprakash@gmail.com" aria-label="Email"><ion-icon name="mail-outline"></ion-icon></a><span class="social-divider"></span><a class="email-text" href="mailto:manerijayaprakash@gmail.com">manerijayaprakash@gmail.com</a></div>
+        </div>
+        <div class="workspace-preview code-preview" role="img" aria-label="Decorative code editor showing a Python developer profile">
+          <div class="preview-window">
+            <div class="preview-topbar"><div class="window-dots"><i></i><i></i><i></i></div><span>jaya_profile.py</span></div>
+            <div class="code-content"><p><span class="code-comment"># Software Engineer · Full-Stack · AI</span></p><p><span class="code-purple">class</span> <span class="code-blue">Developer</span>:</p><p class="code-indent"><span class="code-purple">def</span> <span class="code-yellow">__init__</span>(<span class="code-red">self</span>):</p><p class="code-indent code-indent-more"><span class="code-red">self</span>.name = <span class="code-green">"Maneri Jaya Prakash"</span></p><p class="code-indent code-indent-more"><span class="code-red">self</span>.role = <span class="code-green">"Full-Stack &amp; Backend Developer"</span></p><p class="code-indent code-indent-more"><span class="code-red">self</span>.location = <span class="code-green">"Bengaluru, India"</span></p><p class="code-indent"><span class="code-purple">def</span> <span class="code-yellow">get_skills</span>(<span class="code-red">self</span>):</p><p class="code-indent code-indent-more"><span class="code-purple">return</span> [<span class="code-green">"Python"</span>, <span class="code-green">"Django"</span>,</p><p class="code-indent code-indent-more"><span class="code-green">"React"</span>, <span class="code-green">"AI / RAG"</span>]</p><p class="code-indent"><span class="code-purple">def</span> <span class="code-yellow">is_available</span>(<span class="code-red">self</span>): <span class="code-purple">return</span> <span class="code-blue">True</span> <span class="code-comment"># Let's build! 🚀</span></p></div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section class="about-text">
+        <p>
+          I work across Python, Django, React, Node.js, and REST APIs—turning ideas into responsive products with clean architecture. My current focus is TriageStrand, a multi-tenant support platform that brings ticket workflows, realtime collaboration, and knowledge-grounded AI together.
+        </p>
+        <p class="personal-note">Outside of code, I enjoy exploring new tools, reading about system design, and occasionally contributing to open source.</p>
+      </section>
+
+      <section class="currently" aria-label="Current focus">
+        <p class="eyebrow">CURRENTLY</p>
+        <p>Currently building TriageStrand · Exploring better RAG patterns · Open to full-time Software Engineer / Full-Stack roles</p>
+      </section>
+
+      <section class="featured-project" aria-labelledby="featured-project-title">
+        <div class="featured-project-copy">
+          <p class="eyebrow">FEATURED PROJECT <span class="featured-index">01 / 03</span></p>
+          <h3 id="featured-project-title">TriageStrand</h3>
+          <p class="featured-kicker">A calmer way to handle incidents.</p>
+          <p class="featured-description">An AI-powered IT support platform designed for teams that need fast answers without losing tenant boundaries, context, or control. Combines organization-scoped ticket workflows, realtime updates, and knowledge-grounded AI assistance.</p>
+          <p class="featured-highlight">Currently in active development · Multi-tenant architecture · RAG-powered responses</p>
+          <div class="featured-capabilities"><span>Multi-tenant by design</span><span>Realtime incident updates</span><span>Knowledge-grounded AI</span></div>
+          <div class="featured-tech"><span>Django 5</span><span>PostgreSQL + pgvector</span><span>Channels</span><span>Gemini</span></div>
+          <div class="featured-actions">
+            <a class="featured-link featured-link-primary" href="https://triage-strand.vercel.app/" target="_blank" rel="noopener noreferrer">Explore live product <span aria-hidden="true">↗</span></a>
+            <a class="featured-link" href="https://github.com/jayaprakashroya/TriageStrand" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="featured-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="visual-core"><span class="visual-core-icon">T</span><b>TriageStrand</b><small>Support, with context.</small></div>
+          <div class="visual-node node-tenant"><span class="node-icon">⌂</span><span><b>Tenant aware</b><small>Isolated by organization</small></span></div>
+          <div class="visual-node node-realtime"><span class="node-icon">↗</span><span><b>Realtime</b><small>Events when they matter</small></span></div>
+          <div class="visual-node node-intelligence"><span class="node-icon">✦</span><span><b>AI + knowledge</b><small>Answers with evidence</small></span></div>
+          <div class="visual-caption">ONE WORKSPACE <span>·</span> CONNECTED SUPPORT</div>
+        </div>
+      </section>
+      <section class="github-activity" aria-labelledby="github-activity-title">
+        <div class="github-section-heading">
+          <div>
+            <p class="eyebrow">ACTIVITY</p>
+            <h3 id="github-activity-title">GitHub Contributions &amp; Activity</h3>
+          </div>
+        </div>
+        <div class="github-activity-panel">
+          <div class="github-stat-grid">
+            <div class="github-stat"><strong data-github-repos>—</strong><span>Public Repositories</span></div>
+            <div class="github-stat"><strong data-github-pushes>—</strong><span>Pushes in Latest 30 Events</span></div>
+            <div class="github-stat"><strong data-github-latest>—</strong><span>Latest Public Push</span></div>
+            <div class="github-stat"><strong>3</strong><span>Featured Projects</span></div>
+          </div>
+          <div class="github-panel-top"><div><span class="github-live-dot"></span><b>Contribution Activity</b></div><span class="github-calendar-label">LESS <i></i><i></i><i></i><i></i> MORE</span></div>
+          <p class="github-data-note">Repository and activity values load from GitHub when this page opens. Push count covers the latest 30 public events, not all-time commits.</p>
+          <div class="github-graph-wrap">
+            <img class="github-contribution-graph" src="https://ghchart.rshah.org/0f766e/jayaprakashroya" alt="GitHub contribution calendar for jayaprakashroya" loading="lazy">
+            <p class="github-graph-fallback" hidden>Contribution graph is temporarily unavailable. Visit GitHub to see the latest activity.</p>
+          </div>
+          <div class="github-recent-heading"><div><b>Recent Commits &amp; Push Activity</b><span>Recent events shared by the public GitHub profile</span></div><span class="github-feed-state" data-github-status>Loading activity…</span></div>
+          <ul class="github-event-list" data-github-events aria-live="polite">
+            <li class="github-event-placeholder"><span class="event-glyph">↗</span><span>Loading recent public activity…</span></li>
+          </ul>
+          <div class="github-footer"><a class="github-profile-link" href="https://github.com/jayaprakashroya" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon> Visit GitHub Profile <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+      <section class="service">
+
+        <h3 class="h3 service-title">What I'm doing</h3>
+
+        <ul class="service-list">
+
+          <li class="service-item">
+            <div class="service-icon-box"><img src="./assets/images/icon-dev.svg" alt="Full-Stack Development icon" width="40"></div>
+            <div class="service-content-box">
+              <h4 class="h4 service-item-title">Full-Stack Development</h4>
+              <p class="service-item-text">I build complete products — from solid Django backends to clean React interfaces. I care about architecture that stays maintainable as the product grows.</p>
+            </div>
+          </li>
+
+          <li class="service-item">
+            <div class="service-icon-box"><img src="./assets/images/icon-design.svg" alt="Backend Systems icon" width="40"></div>
+            <div class="service-content-box">
+              <h4 class="h4 service-item-title">Backend Development</h4>
+              <p class="service-item-text">Specialized in multi-tenant systems, REST APIs, real-time features (WebSockets), and database design. I enjoy solving the hard parts most people avoid.</p>
+            </div>
+          </li>
+
+          <li class="service-item">
+            <div class="service-icon-box"><img src="./assets/images/icon-quote.svg" alt="AI Integration icon" width="40"></div>
+            <div class="service-content-box">
+              <h4 class="h4 service-item-title">AI &amp; ML Integration</h4>
+              <p class="service-item-text">I integrate AI where it actually helps — RAG, intelligent triage, document understanding — not just for the hype. Currently using Gemini + pgvector.</p>
+            </div>
+          </li>
+
+          <li class="service-item">
+            <div class="service-icon-box"><img src="./assets/images/icon-design.svg" alt="Team Collaboration icon" width="40"></div>
+            <div class="service-content-box">
+              <h4 class="h4 service-item-title">Agile Team Collaboration</h4>
+              <p class="service-item-text">I work comfortably across design, frontend, backend, and deployment. Strong ownership, clear communication, and thoughtful trade-offs keep the team moving.</p>
+            </div>
+          </li>
+
+        </ul>
+
+      </section>
+
+      <section class="testimonials">
+        <h3 class="h3 testimonials-title">Selected Highlights</h3>
+        <div class="testimonials-list has-scrollbar">
+          <div class="testimonials-item">
+            <div class="content-card">
+              <h4 class="h4 testimonials-item-title">Engineering Highlights</h4>
+              <div class="testimonials-text">
+                <ul>
+                  <li>Built <strong>TriageStrand</strong> — multi-tenant support platform with realtime updates + RAG-based AI assistance</li>
+                  <li>Developed <strong>SmartSlot</strong> — AI parking system using YOLOv8 with 90%+ license plate accuracy</li>
+                  <li>Created <strong>DocSpot</strong> — full MERN appointment booking platform with role-based access</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="testimonials-item">
+            <div class="content-card">
+              <h4 class="h4 testimonials-item-title">Recognition</h4>
+              <div class="testimonials-text">
+                <ul>
+                  <li><strong>Salesforce Trailblazer</strong> (27 badges · 6600 points)</li>
+                  <li><strong>Merit-based B.Tech scholarship</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="modal-container is-hidden" data-modal-container>
+        <div class="modal">
+          <button class="modal-close-btn" data-modal-close-btn>&times;</button>
+          <img src="" alt="" class="modal-img" data-modal-img>
+          <h3 class="modal-title" data-modal-title></h3>
+          <p class="modal-text" data-modal-text></p>
+        </div>
+        <div class="overlay" data-overlay></div>
+      </div>
+    </article>
+    <article class="resume is-hidden" data-page="resume">
+      <header class="resume-header">
+        <h2 class="article-title">Resume</h2>
+        <a href="./assets/resume.pdf" download class="btn btn-download-resume">Download Resume</a>
+      </header>
+      <section class="timeline">
+        <div class="title-wrapper">
+          <div class="icon-box"><ion-icon name="briefcase-outline"></ion-icon></div>
+          <h3 class="h3">Internship</h3>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <h4 class="h4 timeline-item-title">Full Stack Developer Intern – SmartInternz</h4>
+            <span>Dec 2025 – Present</span>
+            <div class="timeline-text">
+              <p>Working on a full-stack web application as part of an internship program at <b>SmartInternz</b>.</p>
+              <div style="color:var(--text-light); margin-top:6px; font-size:0.95rem;">India · Remote</div>
+              <p style="margin-top:8px;"><b>Key Responsibilities:</b></p>
+              <ul>
+                <li>Developing a doctor appointment booking system with role-based access for Admin, Doctor, and User modules.</li>
+                <li>Building frontend components using <b>React.js</b>.</li>
+                <li>Implementing backend REST APIs using <b>Node.js</b> and <b>Express.js</b>.</li>
+                <li>Designing and managing data using <b>MongoDB</b>.</li>
+                <li>Understanding real-world application structure, authentication, and workflows.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="timeline">
+        <div class="title-wrapper">
+          <div class="icon-box"><ion-icon name="school-outline"></ion-icon></div>
+          <h3 class="h3">Academic Projects</h3>
+        </div>
+        <ol class="timeline-list">
+          <li class="timeline-item">
+            <h4 class="h4 timeline-item-title">SmartSlot – AI-Powered Smart Car Parking System <span style="color: #a78bfa; font-size: 0.85em; font-weight: 600;">(Final Year Project)</span></h4>
+            <div class="timeline-text">
+              <p>A comprehensive <b>Django-based intelligent parking management system</b> leveraging <b>YOLOv8 AI</b> for real-time vehicle detection and occupancy tracking.</p>
+              <p><b>Key Features & Technologies:</b></p>
+              <ul>
+                <li><b>Real-time Vehicle Detection:</b> YOLOv8 AI-powered vehicle detection and classification</li>
+                <li><b>Parking Occupancy Tracking:</b> Real-time parking spot occupancy monitoring with visual heatmaps</li>
+                <li><b>License Plate Recognition:</b> Automatic vehicle identification via license plates</li>
+                <li><b>Interactive Parking Map:</b> Visual parking lot representation with real-time status updates</li>
+                <li><b>Advanced Analytics:</b> Peak hours analysis, parking patterns, and revenue reports</li>
+                <li><b>Reservation & Payment System:</b> Online parking spot reservation with integrated payment processing</li>
+                <li><b>Find My Vehicle:</b> GPS-based vehicle location tracking on interactive map</li>
+                <li><b>PWA Support:</b> Progressive Web App for offline functionality</li>
+              </ul>
+              <p><b>Tech Stack:</b> Python, Django 3.2+, YOLOv8 (Ultralytics), OpenCV, Django REST Framework, SQLite3/PostgreSQL, Google Maps API, Chart.js, Bootstrap 4+, Docker, Nginx</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <h4 class="h4 timeline-item-title">DocSpot – Seamless Appointment Booking for Health</h4>
+            <div class="timeline-text">
+              <p>A production-ready <b>MERN full-stack application</b> for online doctor appointment booking with advanced filtering, real-time slot validation, and admin analytics.</p>
+              <p><b>Key Features & Architecture:</b></p>
+              <ul>
+                <li><b>Appointment Slot Management:</b> Prevents double bookings, validates against doctor's working hours</li>
+                <li><b>Doctor Availability System:</b> Doctors set available days/time ranges with automated validation</li>
+                <li><b>Appointment Lifecycle:</b> Proper status flow (Pending → Approved → Scheduled → Completed)</li>
+                <li><b>Advanced Search & Filtering:</b> Find doctors by name, specialization, fees, and ratings</li>
+                <li><b>Service Layer Pattern:</b> Clean separation of routes → controllers → services → models</li>
+                <li><b>Role-Based Access Control:</b> Separate middleware for Admin, Doctor, and User roles</li>
+                <li><b>Admin Analytics Dashboard:</b> Total users, doctors, appointments, pending approvals with real-time stats</li>
+                <li><b>Appointment Rescheduling:</b> Users can reschedule appointments with timestamp tracking</li>
+                <li><b>JWT Authentication:</b> Secure endpoints with token-based auth and bcrypt password hashing</li>
+              </ul>
+              <p><b>Tech Stack:</b> React 18, React Router, Node.js, Express.js, MongoDB (Mongoose), Axios, Bootstrap 5, Ant Design, Multer, JWT, Docker</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <h4 class="h4 timeline-item-title">TriageStrand – AI-Powered IT Support Platform</h4>
+            <div class="timeline-text">
+              <p>A multi-tenant IT support and incident-management platform with a Django workspace, tenant-scoped ticketing, realtime events, and AI-assisted support workflows.</p>
+              <p><b>Features:</b> Organization-scoped ticket management, live WebSocket updates, knowledge search with RAG, AI ticket assistance, and role-aware workflows.</p>
+              <p><b>Tech Stack:</b> Django 5, Django REST Framework, React 19, PostgreSQL/pgvector, Redis, Celery, Django Channels, Gemini, Docker</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </article>
+    <article class="portfolio is-hidden" data-page="portfolio">
+      <header class="projects-header">
+        <p class="eyebrow">A FEW THINGS I’VE BEEN BUILDING</p>
+        <h2 class="article-title">Selected work<span>.</span></h2>
+        <p class="projects-intro">A closer look at products and systems I’ve designed, built, and learned from.</p>
+      </header>
+      <section class="projects">
+        <ul class="project-list">
+          <li class="project-item project-featured-card">
+            <div class="project-cover triage-cover">
+              <img class="project-art" src="./assets/images/Triagestarnd.jpg" alt="TriageStrand AI-powered multi-tenant IT support and incident-management platform" loading="lazy">
+            </div>
+            <div class="project-card-content">
+              <div class="project-card-meta"><span class="project-number">01</span><span class="project-label">FLAGSHIP · IT SUPPORT</span><span class="project-status"><i></i> In development</span></div>
+              <h3 class="project-title">TriageStrand</h3>
+              <p class="project-category">A multi-tenant support platform that brings ticket workflows, realtime collaboration, and knowledge-grounded AI into one workspace.</p>
+              <div class="project-capabilities"><span>Tenant isolation</span><span>Live incidents</span><span>AI + RAG</span></div>
+              <div class="project-tech-list"><span>Django 5</span><span>PostgreSQL</span><span>pgvector</span><span>Channels</span><span>Gemini</span></div>
+              <div class="project-card-links"><a href="https://triage-strand.vercel.app/" class="project-action primary-action" target="_blank" rel="noopener noreferrer">Open live demo <span>↗</span></a><a href="https://github.com/jayaprakashroya/TriageStrand" class="project-action" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+            </div>
+          </li>
+          <li class="project-item project-standard-card">
+            <div class="project-cover smartslot-cover">
+              <img class="project-art" src="./assets/images/Smart_Slot.jpg" alt="SmartSlot AI-powered smart car parking system" loading="lazy">
+            </div>
+            <div class="project-card-content">
+              <div class="project-card-meta"><span class="project-number">02</span><span class="project-label">COMPUTER VISION · SMART MOBILITY</span></div>
+              <h3 class="project-title">SmartSlot</h3>
+              <p class="project-category">Intelligent parking management with real-time vehicle detection, occupancy tracking, and license plate recognition.</p>
+              <div class="project-tech-list"><span>Python</span><span>Django</span><span>YOLOv8</span><span>OpenCV</span></div>
+              <div class="project-card-links"><a href="https://smartslot-r2kq.onrender.com" class="project-action primary-action" target="_blank" rel="noopener noreferrer">Open live demo <span>↗</span></a><a href="https://github.com/jayaprakashroya/SmartSlot" class="project-action" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+            </div>
+          </li>
+          <li class="project-item project-standard-card">
+            <div class="project-cover docspot-cover">
+              <img class="project-art" src="./assets/images/Mediconnect.jpg" alt="DocSpot online doctor appointment booking platform" loading="lazy">
+            </div>
+            <div class="project-card-content">
+              <div class="project-card-meta"><span class="project-number">03</span><span class="project-label">HEALTHCARE · FULL-STACK</span></div>
+              <h3 class="project-title">DocSpot</h3>
+              <p class="project-category">A doctor appointment platform with role-based access, validated scheduling, and a streamlined booking experience.</p>
+              <div class="project-tech-list"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
+              <div class="project-card-links"><a href="https://doc-spot-seamless-appointment-booking-for-health-kkyate7tf.vercel.app/" class="project-action primary-action" target="_blank" rel="noopener noreferrer">Open live demo <span>↗</span></a><a href="https://github.com/jayaprakashroya/DocSpot-Seamless-Appointment-Booking-for-Health" class="project-action" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </article>
+    <article class="skills is-hidden" data-page="skills">
+      <header class="skills-header">
+        <p class="eyebrow">TOOLS I USE TO BUILD</p>
+        <h2 class="article-title">Skills<span>.</span></h2>
+        <p class="skills-intro">A practical toolkit across application development, backend systems, and applied AI.</p>
+      </header>
+      <section class="skills-grid" aria-label="Technical skills">
+        <div class="skills-card"><h3>Programming</h3><div class="skills-tags"><span>Python</span><span>JavaScript</span><span>SQL</span></div></div>
+        <div class="skills-card"><h3>Frontend</h3><div class="skills-tags"><span>React</span><span>HTML</span><span>CSS</span><span>Tailwind</span><span>Bootstrap</span></div></div>
+        <div class="skills-card"><h3>Backend</h3><div class="skills-tags"><span>Django</span><span>DRF</span><span>FastAPI</span><span>Node.js</span><span>REST APIs</span></div></div>
+        <div class="skills-card"><h3>Database</h3><div class="skills-tags"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span></div></div>
+        <div class="skills-card"><h3>AI &amp; ML</h3><div class="skills-tags"><span>LLMs</span><span>RAG</span><span>Gemini</span><span>OpenAI API</span><span>Embeddings</span></div></div>
+        <div class="skills-card"><h3>Tools &amp; Cloud</h3><div class="skills-tags"><span>Git</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>Postman</span><span>Linux</span></div></div>
+      </section>
+    </article>
+    <article class="education is-hidden" data-page="education">
+      <header>
+        <h2 class="article-title">Education</h2>
+        <p style="text-align:center; margin-top:8px; color:var(--white-2); font-size:1.1em;">Strong academic foundation in computer science and mathematics</p>
+      </header>
+      <section class="education-cards">
+        <div class="edu-card">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="background:var(--primary-accent);color:#fff;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:2em;"><ion-icon name="school-outline"></ion-icon></div>
+          </div>
+          <div style="flex:1;">
+            <h3 style="margin-bottom:0.2em;">B.Tech in Computer Science</h3>
+            <a href="#" style="color:var(--primary-accent);font-weight:500;text-decoration:none;">Sanskrithi School of Engineering</a>
+            <div style="color:var(--white-2);font-size:0.95em;margin-bottom:0.5em;">Anantapur, India &bull; 2022 &ndash; 2026</div>
+            <div style="margin-bottom:0.5em;color:var(--white-2);">Comprehensive computer science program covering software development, data structures, algorithms, and modern technologies.</div>
+            <div style="font-weight:600;color:var(--white-1);">KEY SUBJECTS:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em;">
+              <span class="edu-tag">Data Structures & Algorithms</span>
+              <span class="edu-tag">Object-Oriented Programming</span>
+              <span class="edu-tag">Database Management Systems</span>
+              <span class="edu-tag">Web Development</span>
+              <span class="edu-tag">Software Engineering</span>
+              <span class="edu-tag">Computer Networks</span>
+              <span class="edu-tag">Operating Systems</span>
+              <span class="edu-tag">Machine Learning Fundamentals</span>
+            </div>
+          </div>
+          <div style="text-align:right;min-width:100px;">
+            <div style="font-size:2em;font-weight:600;color:var(--bright-coral);">7.62/10</div>
+            <span style="background:var(--bright-coral);color:#fff;padding:0.3em 0.8em;border-radius:12px;font-size:0.95em;font-weight:600;">Completed</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="background:var(--primary-accent);color:#fff;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:2em;"><ion-icon name="school-outline"></ion-icon></div>
+          </div>
+          <div style="flex:1;">
+            <h3 style="margin-bottom:0.2em;">Class XII (Senior Secondary)</h3>
+            <a href="#" style="color:var(--primary-accent);font-weight:500;text-decoration:none;">AP State Board</a>
+            <div style="color:var(--white-2);font-size:0.95em;margin-bottom:0.5em;">Andhra Pradesh, India &bull; 2022</div>
+            <div style="margin-bottom:0.5em;color:var(--white-2);">Completed higher secondary education with focus on Mathematics, Physics, and Chemistry.</div>
+            <div style="font-weight:600;color:var(--white-1);">KEY SUBJECTS:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em;">
+              <span class="edu-tag">Mathematics</span>
+              <span class="edu-tag">Physics</span>
+              <span class="edu-tag">Chemistry</span>
+              <span class="edu-tag">English</span>
+            </div>
+          </div>
+          <div style="text-align:right;min-width:100px;">
+            <div style="font-size:2em;font-weight:600;color:var(--bright-coral);">84.9%</div>
+            <span style="background:#d1fae5;color:#22c55e;padding:0.3em 0.8em;border-radius:12px;font-size:0.95em;font-weight:600;">Completed</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="background:var(--primary-accent);color:#fff;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:2em;"><ion-icon name="school-outline"></ion-icon></div>
+          </div>
+          <div style="flex:1;">
+            <h3 style="margin-bottom:0.2em;">Class X (Secondary)</h3>
+            <a href="#" style="color:var(--primary-accent);font-weight:500;text-decoration:none;">AP State Board</a>
+            <div style="color:var(--white-2);font-size:0.95em;margin-bottom:0.5em;">Andhra Pradesh, India &bull; 2020</div>
+            <div style="margin-bottom:0.5em;color:var(--white-2);">Strong academic foundation with excellent performance across all subjects.</div>
+            <div style="font-weight:600;color:var(--white-1);">KEY SUBJECTS:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5em;margin-bottom:0.5em;">
+              <span class="edu-tag">Mathematics</span>
+              <span class="edu-tag">Science</span>
+              <span class="edu-tag">Social Studies</span>
+              <span class="edu-tag">English</span>
+              <span class="edu-tag">Telugu</span>
+            </div>
+          </div>
+          <div style="text-align:right;min-width:100px;">
+            <div style="font-size:2em;font-weight:600;color:var(--bright-coral);">94%</div>
+            <span style="background:#d1fae5;color:#22c55e;padding:0.3em 0.8em;border-radius:12px;font-size:0.95em;font-weight:600;">Completed</span>
+          </div>
+        </div>
+      </section>
+    </article>
+    <article class="certifications is-hidden" data-page="certifications">
+      <header>
+        <h2 class="article-title">Certifications</h2>
+      </header>
+      <section class="certifications-list">
+        
+        <div class="certification-card">
+          <div class="certification-icon">
+            <ion-icon name="school-outline"></ion-icon>
+          </div>
+          <div>
+            <h4 class="h4 certification-title">Programming for Everybody (Python) — Coursera</h4>
+            <p class="certification-text">Fundamentals of Python programming and problem solving.</p>
+          </div>
+        </div>
+        <div class="certification-card">
+          <div class="certification-icon">
+            <ion-icon name="rocket-outline"></ion-icon>
+          </div>
+          <div>
+            <h4 class="h4 certification-title">AI Deployment &amp; Automation (Eduskill)</h4>
+            <p class="certification-text">End-to-end AI deployment, FastAPI, Docker, MLOps, Cloud AI (AWS/GCP/Azure), RAG, agents, monitoring, and production workflows.</p>
+          </div>
+        </div>
+        <div class="certification-card">
+          <div class="certification-icon">
+            <ion-icon name="code-slash-outline"></ion-icon>
+          </div>
+          <div>
+            <h4 class="h4 certification-title">Python Fullstack Developer</h4>
+            <p class="certification-text">Full-stack development with Django, REST APIs, frontend integration, and deployment skills.</p>
+          </div>
+        </div>
+        <div class="certification-card">
+          <div class="certification-icon">
+            <ion-icon name="cloud-outline"></ion-icon>
+          </div>
+          <div>
+            <h4 class="h4 certification-title">AWS Cloud</h4>
+            <p class="certification-text">Certified in cloud computing fundamentals and AWS services.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <article class="contact is-hidden" data-page="contact">
+      <header>
+        <h2 class="article-title">Get In Touch</h2>
+        <p style="text-align:center; margin-top:8px; color:#666; font-size:1.1em;">I’m currently open to Software Engineer and Full-Stack roles. Feel free to reach out — whether it’s about a role, a collaboration, or just to talk about systems &amp; AI.</p>
+      </header>
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-content">
+            <!-- Left: Contact Info -->
+            <div class="lets-connect">
+              <h2>Let's Connect</h2>
+              <div class="contact-info">
+                <!-- Email -->
+                <div class="contact-item">
+                  <span class="contact-icon email-icon">
+                    <ion-icon name="mail-outline"></ion-icon>
+                  </span>
+                  <div class="contact-details">
+                    <h3>EMAIL</h3>
+                    <p>manerijayaprakash@gmail.com</p>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="contact-item">
+                  <span class="contact-icon phone-icon">
+                    <ion-icon name="call-outline"></ion-icon>
+                  </span>
+                  <div class="contact-details">
+                    <h3>PHONE</h3>
+                    <p>+91 90147 92534</p>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="contact-item">
+                  <span class="contact-icon location-icon">
+                    <ion-icon name="location-outline"></ion-icon>
+                  </span>
+                  <div class="contact-details">
+                    <h3>LOCATION</h3>
+                    <p>Bengaluru, Karnataka, India</p>
+                  </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="contact-item">
+                  <span class="contact-icon linkedin-icon">
+                    <ion-icon name="logo-linkedin"></ion-icon>
+                  </span>
+                  <div class="contact-details">
+                    <h3>LINKEDIN</h3>
+                    <a href="https://www.linkedin.com/in/maneri-jaya-prakash9014/" target="_blank">maneri-jaya-prakash9014</a>
+                  </div>
+                </div>
+
+                <!-- GitHub -->
+                <div class="contact-item">
+                  <span class="contact-icon github-icon">
+                    <ion-icon name="logo-github"></ion-icon>
+                  </span>
+                  <div class="contact-details">
+                    <h3>GITHUB</h3>
+                    <a href="https://github.com/jayaprakashroya" target="_blank">jayaprakashroya</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Right: Contact Form -->
+            <div class="send-message">
+              <h2>Send a Message</h2>
+              <form class="message-form" id="contactForm" action="https://formspree.io/f/mdezbllq" method="POST">
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="subject">Subject</label>
+                  <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+                </div>
+                <div class="form-field">
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" placeholder="Tell me about your project, opportunity, or just say hello!" required></textarea>
+                </div>
+                <button class="send-button" type="submit">
+                  <span>&#9993;</span> Send Message
+                </button>
+                <div class="form-message success" style="display:none;" role="status" aria-live="polite">Your message was sent successfully!</div>
+                <div class="form-message error" style="display:none;" role="alert" aria-live="assertive">The message could not be sent. Please try again or email me directly.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+<script defer src="./assets/js/script.js"></script>
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

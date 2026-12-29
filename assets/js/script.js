@@ -1,0 +1,280 @@
+(function() {
+  const navLinks = document.querySelectorAll('[data-nav-link]');
+  const pages = document.querySelectorAll('[data-page]');
+  const sidebarBtn = document.querySelector('[data-sidebar-btn]');
+  const sidebarMore = document.querySelector('.sidebar-info_more');
+  const contactForm = document.getElementById('contactForm');
+  const successMessage = document.querySelector('.form-message.success');
+  const errorMessage = document.querySelector('.form-message.error');
+
+  function showPage(name, updateHistory = true, shouldScroll = true) {
+    if (!Array.from(pages).some(page => page.dataset.page === name)) return;
+    pages.forEach(p => {
+      const isCurrentPage = p.dataset.page === name;
+      p.hidden = false;
+      p.removeAttribute('hidden');
+      p.classList.remove('is-hidden');
+      if (isCurrentPage) {
+        p.classList.add('active');
+      } else {
+        p.classList.remove('active');
+      }
+    });
+    navLinks.forEach(btn => {
+      const active = btn.dataset.navLink === name;
+      btn.classList.toggle('active', active);
+      if (active) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    if (updateHistory && window.location.hash !== `#${name}`) {
+      window.history.pushState({ page: name }, '', `#${name}`);
+    }
+    if (shouldScroll) {
+      document.querySelector(`[data-page="${name}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  navLinks.forEach(navButton => {
+    navButton.addEventListener('click', event => {
+      event.preventDefault();
+      showPage(navButton.dataset.navLink);
+    });
+  });
+
+  window.addEventListener('popstate', () => {
+    const pageFromHash = window.location.hash.slice(1);
+    showPage(pageFromHash || 'about', false);
+  });
+
+  if (sidebarBtn && sidebarMore) {
+    sidebarBtn.addEventListener('click', () => sidebarMore.classList.toggle('is-hidden'));
+    sidebarBtn.addEventListener('click', () => {
+      const expanded = !sidebarMore.classList.contains('is-hidden');
+      sidebarBtn.setAttribute('aria-expanded', String(expanded));
+      const label = sidebarBtn.querySelector('span');
+      if (label) label.textContent = expanded ? 'Hide Contacts' : 'Show Contacts';
+    });
+  }
+
+  const githubEvents = document.querySelector('[data-github-events]');
+  const githubStatus = document.querySelector('[data-github-status]');
+  const githubGraph = document.querySelector('.github-contribution-graph');
+  const githubGraphFallback = document.querySelector('.github-graph-fallback');
+  const githubRepoCount = document.querySelector('[data-github-repos]');
+  const githubPushCount = document.querySelector('[data-github-pushes]');
+  const githubLatestPush = document.querySelector('[data-github-latest]');
+
+  function timeSince(dateString) {
+    const elapsed = Math.max(0, Date.now() - new Date(dateString).getTime());
+    const minutes = Math.floor(elapsed / 60000);
+    if (minutes < 60) return `${Math.max(1, minutes)} min ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours} hr${hours === 1 ? '' : 's'} ago`;
+    const days = Math.floor(hours / 24);
+    if (days < 30) return `${days} day${days === 1 ? '' : 's'} ago`;
+    return new Date(dateString).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+
+  function renderGithubEvent(event) {
+    const repoUrl = `https://github.com/${event.repo.name}`;
+    const commits = event.payload && Array.isArray(event.payload.commits) ? event.payload.commits : [];
+    const commitMessage = commits[0] && commits[0].message;
+    const row = document.createElement('li');
+    row.className = 'github-event';
+
+    const glyph = document.createElement('span');
+    glyph.className = 'event-glyph';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.textContent = '↗';
+
+    const copy = document.createElement('span');
+    copy.className = 'github-event-copy';
+    const title = document.createElement('b');
+    title.textContent = typeof commitMessage === 'string' && commitMessage.trim()
+      ? commitMessage.split('\n')[0]
+      : `Pushed updates to ${event.repo.name.split('/').pop()}`;
+    const detail = document.createElement('span');
+    const repositoryLink = document.createElement('a');
+    repositoryLink.href = repoUrl;
+    repositoryLink.target = '_blank';
+    repositoryLink.rel = 'noopener noreferrer';
+    repositoryLink.textContent = event.repo.name.split('/').pop();
+    detail.append('Repository: ', repositoryLink);
+    copy.append(title, detail);
+
+    const time = document.createElement('time');
+    time.className = 'github-event-time';
+    time.dateTime = event.created_at;
+    time.textContent = timeSince(event.created_at);
+
+    row.append(glyph, copy, time);
+    return row;
+  }
+
+  if (githubGraph && githubGraphFallback) {
+    githubGraph.addEventListener('error', () => {
+      githubGraph.hidden = true;
+      githubGraphFallback.hidden = false;
+    }, { once: true });
+  }
+
+  if (githubEvents && githubStatus) {
+    fetch('https://api.github.com/users/jayaprakashroya', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(response => {
+        if (!response.ok) throw new Error('GitHub profile is unavailable');
+        return response.json();
+      })
+      .then(profile => {
+        if (githubRepoCount && Number.isFinite(profile.public_repos)) {
+          githubRepoCount.textContent = profile.public_repos.toLocaleString();
+        }
+      })
+      .catch(() => {
+        if (githubRepoCount) githubRepoCount.textContent = '—';
+      });
+
+    fetch('https://api.github.com/users/jayaprakashroya/events/public?per_page=30', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(response => {
+        if (!response.ok) throw new Error('GitHub activity is unavailable');
+        return response.json();
+      })
+      .then(events => {
+        const pushes = events.filter(event => event.type === 'PushEvent').slice(0, 4);
+        const allPushes = events.filter(event => event.type === 'PushEvent');
+        if (githubPushCount) githubPushCount.textContent = allPushes.length.toLocaleString();
+        if (githubLatestPush) githubLatestPush.textContent = allPushes[0]
+          ? timeSince(allPushes[0].created_at)
+          : 'No recent pushes';
+        githubEvents.replaceChildren();
+        if (pushes.length === 0) {
+          githubEvents.innerHTML = '<li class="github-event-placeholder"><span class="event-glyph">✓</span><span>No recent public pushes. Visit the profile for repositories and activity.</span></li>';
+          githubStatus.textContent = 'Profile is up to date';
+          return;
+        }
+        pushes.forEach(event => githubEvents.appendChild(renderGithubEvent(event)));
+        githubStatus.textContent = 'Fetched just now';
+      })
+      .catch(() => {
+        githubEvents.innerHTML = '<li class="github-event-placeholder"><span class="event-glyph">↗</span><span>Recent activity could not load right now. Visit the GitHub profile to view updates.</span></li>';
+        githubStatus.textContent = 'Activity feed unavailable';
+      });
+  }
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (successMessage) successMessage.style.display = 'none';
+      if (errorMessage) errorMessage.style.display = 'none';
+
+      const submitButton = contactForm.querySelector('[type="submit"]');
+      const originalButtonText = submitButton ? submitButton.innerHTML : '';
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending…';
+      }
+
+      const formData = new FormData(contactForm);
+      const subject = formData.get('subject') || 'Portfolio contact';
+      formData.set('_subject', subject);
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Formspree rejected the submission');
+        if (successMessage) {
+          successMessage.style.display = 'block';
+          contactForm.reset();
+        }
+      } catch (error) {
+        console.error('Message could not be sent through Formspree:', error);
+        if (errorMessage) {
+          errorMessage.replaceChildren(
+            document.createTextNode('Automatic sending failed. Email me directly instead: ')
+          );
+          const directEmail = document.createElement('a');
+          directEmail.href = `mailto:manerijayaprakash@gmail.com?${new URLSearchParams({
+            subject,
+            body: `From: ${formData.get('name')} (${formData.get('email')})\n\n${formData.get('message')}`
+          })}`;
+          directEmail.textContent = 'open your email app';
+          errorMessage.append(directEmail);
+          errorMessage.style.display = 'block';
+        }
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonText;
+        }
+      }
+    });
+  }
+
+  const initialPage = window.location.hash.slice(1) || 'about';
+  showPage(initialPage, false, false);
+})();
+// --- Project modal handlers ---
+(function() {
+  const modalContainer = document.querySelector('[data-modal-container]');
+  const modalClose = document.querySelector('[data-modal-close-btn]');
+  const modalImg = document.querySelector('[data-modal-img]');
+  const modalTitle = document.querySelector('[data-modal-title]');
+  const modalText = document.querySelector('[data-modal-text]');
+  const overlay = document.querySelector('[data-overlay]');
+
+  if (!modalContainer) return;
+
+  const projects = {
+    smartslot: {
+      title: 'SmartSlot — AI-Powered Smart Car Parking System',
+      img: './assets/images/project1.jpg',
+      text: `A Django-based intelligent parking management system using YOLOv8 for real-time vehicle detection, parking occupancy tracking, license plate recognition, and analytics. Tech: Python, Django, YOLOv8, OpenCV, PostgreSQL, Docker.`
+    },
+    docspot: {
+      title: 'DocSpot — Appointment Booking Platform',
+      img: './assets/images/project2.jpg',
+      text: `A production-ready MERN application for online doctor appointment booking with role-based access, slot validation, admin analytics, and secure authentication. Tech: React, Node.js, Express, MongoDB, JWT.`
+    },
+    portfolio: {
+      title: 'Portfolio Website',
+      img: './assets/images/project3.jpg',
+      text: `Responsive portfolio showcasing projects, skills, and achievements. Built with HTML, CSS, JavaScript and enhanced with accessibility and smooth interactions.`
+    }
+  };
+
+  function openModal(projectKey) {
+    const data = projects[projectKey];
+    if (!data) return;
+    modalTitle.textContent = data.title;
+    modalText.textContent = data.text;
+    if (modalImg) {
+      modalImg.src = data.img;
+      modalImg.alt = data.title;
+      modalImg.style.display = data.img ? 'block' : 'none';
+    }
+    modalContainer.classList.remove('is-hidden');
+  }
+
+  function closeModal() {
+    modalContainer.classList.add('is-hidden');
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-learn');
+    if (btn) {
+      const key = btn.dataset.project;
+      e.preventDefault();
+      openModal(key);
+    }
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (overlay) overlay.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+})();
