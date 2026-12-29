@@ -29,7 +29,7 @@
       </ul>
     </nav>
     <div class="profile-actions">
-      <a class="profile-action resume-action" href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="profile-action resume-action" data-magnetic href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
     </div>
   </header>
   <div class="main-content">
@@ -44,8 +44,8 @@
           <p class="hero-summary">I’m Maneri Jaya Prakash, a full-stack developer focused on reliable backend systems, thoughtful product experiences, and practical AI.</p>
           <p class="hero-detail">Currently building TriageStrand, a multi-tenant support platform with real-time ticket workflows and AI-assisted knowledge search. Based in Bengaluru, Karnataka, India.</p>
           <div class="hero-actions">
-            <button class="hero-button primary-button navbar-link" data-nav-link="portfolio">See selected work <span aria-hidden="true">↗</span></button>
-            <button class="hero-button secondary-button navbar-link" data-nav-link="contact">Get in touch</button>
+            <button class="hero-button primary-button navbar-link" data-magnetic data-nav-link="portfolio">See selected work <span aria-hidden="true">↗</span></button>
+            <button class="hero-button secondary-button navbar-link" data-magnetic data-nav-link="contact">Get in touch</button>
           </div>
           <div class="hero-stack"><span>Python</span><span>Django</span><span>React</span><span>AI / RAG</span></div>
           <div class="hero-socials"><a href="https://www.linkedin.com/in/maneri-jaya-prakash9014/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a><a href="https://github.com/jayaprakashroya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><ion-icon name="logo-github"></ion-icon></a><a href="mailto:manerijayaprakash@gmail.com" aria-label="Email"><ion-icon name="mail-outline"></ion-icon></a><span class="social-divider"></span><a class="email-text" href="mailto:manerijayaprakash@gmail.com">manerijayaprakash@gmail.com</a></div>
@@ -117,7 +117,7 @@
           <ul class="github-event-list" data-github-events aria-live="polite">
             <li class="github-event-placeholder"><span class="event-glyph">↗</span><span>Loading recent public activity…</span></li>
           </ul>
-          <div class="github-footer"><a class="github-profile-link" href="https://github.com/jayaprakashroya" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon> Visit GitHub Profile <span aria-hidden="true">↗</span></a></div>
+          <div class="github-footer"><a class="github-profile-link" data-magnetic href="https://github.com/jayaprakashroya" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-github"></ion-icon> Visit GitHub Profile <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
       <section class="service">
@@ -203,7 +203,7 @@
     <article class="resume is-hidden" data-page="resume">
       <header class="resume-header">
         <h2 class="article-title">Resume</h2>
-        <a href="./assets/resume.pdf" download class="btn btn-download-resume">Download Resume</a>
+        <a href="./assets/resume.pdf" download class="btn btn-download-resume" data-magnetic>Download Resume</a>
       </header>
       <section class="timeline">
         <div class="title-wrapper">
@@ -290,8 +290,14 @@
         <p class="projects-intro">A closer look at products and systems I’ve designed, built, and learned from.</p>
       </header>
       <section class="projects">
+        <div class="project-filters" role="group" aria-label="Filter projects">
+          <span class="project-filter-pill" aria-hidden="true"></span>
+          <button class="project-filter active" type="button" data-project-filter="all" aria-pressed="true">All</button>
+          <button class="project-filter" type="button" data-project-filter="full-stack" aria-pressed="false">Full-Stack</button>
+          <button class="project-filter" type="button" data-project-filter="ai-ml" aria-pressed="false">AI / ML</button>
+        </div>
         <ul class="project-list">
-          <li class="project-item project-featured-card">
+          <li class="project-item project-featured-card" data-project-category="full-stack ai-ml">
             <div class="project-cover triage-cover">
               <img class="project-art" src="./assets/images/Triagestarnd.jpg" alt="TriageStrand AI-powered multi-tenant IT support and incident-management platform" loading="lazy">
             </div>
@@ -304,7 +310,7 @@
               <div class="project-card-links"><a href="https://triage-strand.vercel.app/" class="project-action primary-action" target="_blank" rel="noopener noreferrer">Open live demo <span>↗</span></a><a href="https://github.com/jayaprakashroya/TriageStrand" class="project-action" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
             </div>
           </li>
-          <li class="project-item project-standard-card">
+          <li class="project-item project-standard-card" data-project-category="ai-ml">
             <div class="project-cover smartslot-cover">
               <img class="project-art" src="./assets/images/Smart_Slot.jpg" alt="SmartSlot AI-powered smart car parking system" loading="lazy">
             </div>
@@ -316,7 +322,7 @@
               <div class="project-card-links"><a href="https://smartslot-r2kq.onrender.com" class="project-action primary-action" target="_blank" rel="noopener noreferrer">Open live demo <span>↗</span></a><a href="https://github.com/jayaprakashroya/SmartSlot" class="project-action" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
             </div>
           </li>
-          <li class="project-item project-standard-card">
+          <li class="project-item project-standard-card" data-project-category="full-stack">
             <div class="project-cover docspot-cover">
               <img class="project-art" src="./assets/images/Mediconnect.jpg" alt="DocSpot online doctor appointment booking platform" loading="lazy">
             </div>
@@ -488,7 +494,7 @@
                   </span>
                   <div class="contact-details">
                     <h3>EMAIL</h3>
-                    <p>manerijayaprakash@gmail.com</p>
+                    <button class="email-copy" type="button" data-copy-email="manerijayaprakash@gmail.com" aria-label="Copy email address" aria-live="polite">manerijayaprakash@gmail.com</button>
                   </div>
                 </div>
 
@@ -559,7 +565,7 @@
                   <label for="message">Message</label>
                   <textarea id="message" name="message" placeholder="Tell me about your project, opportunity, or just say hello!" required></textarea>
                 </div>
-                <button class="send-button" type="submit">
+                <button class="send-button" type="submit" data-magnetic>
                   <span>&#9993;</span> Send Message
                 </button>
                 <div class="form-message success" style="display:none;" role="status" aria-live="polite">Your message was sent successfully!</div>

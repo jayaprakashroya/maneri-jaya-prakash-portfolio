@@ -215,6 +215,116 @@
     });
   }
 
+  const canUsePointerEffects = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canUsePointerEffects) {
+    document.querySelectorAll('.project-item').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${event.clientX - bounds.left}px`);
+        card.style.setProperty('--mouse-y', `${event.clientY - bounds.top}px`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--mouse-x', '50%');
+        card.style.setProperty('--mouse-y', '50%');
+      });
+    });
+
+    document.querySelectorAll('[data-magnetic], .hero-socials a[href^="https://www.linkedin.com"], .hero-socials a[href="https://github.com/jayaprakashroya"]').forEach(button => {
+      button.dataset.magnetic = '';
+      button.addEventListener('pointermove', event => {
+        const bounds = button.getBoundingClientRect();
+        const offsetX = (event.clientX - (bounds.left + bounds.width / 2)) * 0.22;
+        const offsetY = (event.clientY - (bounds.top + bounds.height / 2)) * 0.22;
+        button.style.setProperty('--magnetic-x', `${Math.max(-10, Math.min(10, offsetX))}px`);
+        button.style.setProperty('--magnetic-y', `${Math.max(-10, Math.min(10, offsetY))}px`);
+      });
+      button.addEventListener('pointerleave', () => {
+        button.style.setProperty('--magnetic-x', '0px');
+        button.style.setProperty('--magnetic-y', '0px');
+      });
+    });
+  }
+
+  const filterBar = document.querySelector('.project-filters');
+  if (filterBar) {
+    const filterButtons = Array.from(filterBar.querySelectorAll('[data-project-filter]'));
+    const filterPill = filterBar.querySelector('.project-filter-pill');
+    const projectCards = document.querySelectorAll('[data-project-category]');
+
+    function moveFilterPill(button) {
+      if (!filterPill || !button) return;
+      const widestButton = Math.max(...filterButtons.map(filterButton => filterButton.offsetWidth));
+      if (!widestButton) return;
+      filterPill.style.width = `${widestButton}px`;
+      filterPill.style.transform = `translateX(${button.offsetLeft}px) scaleX(${button.offsetWidth / widestButton})`;
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedCategory = button.dataset.projectFilter;
+        filterButtons.forEach(filterButton => {
+          const selected = filterButton === button;
+          filterButton.classList.toggle('active', selected);
+          filterButton.setAttribute('aria-pressed', String(selected));
+        });
+        projectCards.forEach(card => {
+          const categories = card.dataset.projectCategory.split(/\s+/);
+          card.hidden = selectedCategory !== 'all' && !categories.includes(selectedCategory);
+        });
+        moveFilterPill(button);
+      });
+    });
+
+    const activeFilter = filterButtons.find(button => button.classList.contains('active'));
+    moveFilterPill(activeFilter);
+    window.addEventListener('resize', () => moveFilterPill(filterButtons.find(button => button.classList.contains('active'))), { passive: true });
+  }
+
+  document.querySelectorAll('[data-copy-email]').forEach(button => {
+    const email = button.dataset.copyEmail;
+    const originalLabel = button.textContent.trim();
+    let resetTimer;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText(email);
+        button.textContent = 'Copied ✓';
+        button.classList.add('is-copied');
+        button.setAttribute('aria-label', 'Email address copied');
+      } catch (error) {
+        button.textContent = 'Copy unavailable';
+        button.classList.remove('is-copied');
+        button.setAttribute('aria-label', 'Could not copy email address');
+      }
+      resetTimer = window.setTimeout(() => {
+        button.textContent = originalLabel;
+        button.classList.remove('is-copied');
+        button.setAttribute('aria-label', 'Copy email address');
+      }, 2000);
+    });
+  });
+
+  const revealTargets = document.querySelectorAll(
+    'article[data-page] > header:not(.hero-header), article[data-page] > section, .project-item, .service-item, .skills-card, .timeline-item, .edu-card, .certification-card, .contact-item'
+  );
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+    revealTargets.forEach((element, index) => {
+      element.classList.add('scroll-reveal');
+      element.style.setProperty('--reveal-delay', `${(index % 4) * 55}ms`);
+      revealObserver.observe(element);
+    });
+  }
+
   const initialPage = window.location.hash.slice(1) || 'about';
   showPage(initialPage, false, false);
 })();
